@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ken's Slides: Album</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Archivo";font-weight:700;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{
+  --bg:#eef0ec; --panel:#f8f9f6; --ink:#1d2421; --muted:#5d6862; --line:#d3d8d2; --border:#b9c0b8;
+  --pin:#d0461f; --pin-ink:#fff; --mount:#f4f1ea; --mount-ink:#3a3a36;
+  --rowh:240px;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141816; --panel:#1b201d; --ink:#e7ebe7; --muted:#9aa59e; --line:#2c3430; --border:#3d4842;
+  --pin:#ff7a4d; --pin-ink:#1a0d07; --mount:#2a2a27; --mount-ink:#d9d6cc; color-scheme:dark}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px var(--f-body)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding:14px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+h1{font:800 22px var(--f-display);letter-spacing:-.01em;margin:0}
+nav a{font:600 13px var(--f-body);color:var(--muted);text-decoration:none;margin-right:14px}
+nav a[aria-current]{color:var(--ink)}
+.stats{font:12px var(--f-mono);color:var(--muted)}
+main{padding:12px max(10px,env(safe-area-inset-right)) 40px max(10px,env(safe-area-inset-left))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{font:500 13px var(--f-body);border:1px solid var(--border);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline}
+.chip .n{font:500 12px var(--f-mono);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] .n{color:var(--bg);opacity:.75}
+.chip:focus-visible,.slide:focus-visible,button:focus-visible{outline:2px solid var(--pin);outline-offset:2px}
+.note{color:var(--muted);font-size:13px;margin:4px 0 18px;max-width:70ch;line-height:1.45}
+.group{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 2px 10px}
+/* justified rows: every photo in a row shares one height, widths follow each photo's shape */
+.slides,.grid{display:flex;flex-wrap:wrap;gap:4px}
+.slides::after,.grid::after{content:"";flex-grow:9999}
+.slide{position:relative;flex:var(--ar,1.5) 0 calc(var(--ar,1.5) * var(--rowh));min-width:0;cursor:pointer;overflow:hidden;border-radius:2px;background:var(--line)}
+.slide .win{display:block;width:100%;aspect-ratio:var(--ar,1.5)}
+.slide img{display:block;width:100%;height:100%;object-fit:cover}
+.slide .imp,.slide .cap,.slide .who{position:absolute;left:0;right:0;padding:4px 7px;color:#fff;opacity:0;transition:opacity .15s;pointer-events:none}
+.slide .imp{top:0;display:flex;justify-content:space-between;gap:8px;font:500 10px var(--f-mono);background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.slide .cap{bottom:0;font:12px/1.3 var(--f-body);background:linear-gradient(transparent,rgba(0,0,0,.65));padding-top:16px}
+.slide .who{bottom:22px;font:600 11px var(--f-body);color:#ffd9c9}
+.slide:hover .imp,.slide:hover .cap,.slide:hover .who,.slide:focus-visible .imp,.slide:focus-visible .cap,.slide:focus-visible .who{opacity:1}
+.slide a.rl{color:#fff;text-decoration:none;pointer-events:auto}
+.slide a.rl:hover{text-decoration:underline}
+@media (hover:none){.slide .imp,.slide .cap{opacity:1}}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(8,10,9,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.lb img{max-width:100%;max-height:calc(100vh - 90px);border-radius:2px}
+.lb .meta{color:#e8e8e3;width:100%;max-width:100%;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:0 8px}
+.lb .meta strong{font:700 16px var(--f-display)}
+.lb .meta span{font:12px var(--f-mono);color:#b9bcb5}
+.lb .nav{display:flex;gap:8px}
+.lb button{background:#2a2e2b;color:#eee;border:1px solid #444;border-radius:8px;padding:6px 12px;font:500 13px var(--f-body);cursor:pointer}
+.lb .lbbtn{background:#2a2e2b;color:#eee;border:1px solid #444;border-radius:8px;padding:6px 12px;font:500 13px var(--f-body);text-decoration:none}
+a.rl{color:inherit;text-decoration:none}
+a.rl:hover{color:var(--pin);text-decoration:underline}
+.sec{margin:30px 0 10px;scroll-margin-top:70px}.sec h2{font:800 20px var(--f-display);margin:0}.sec .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.chip{text-decoration:none}
+.slide .badge{position:absolute;top:5px;left:5px;z-index:1;background:rgba(0,0,0,.62);color:#fff;font:600 11px var(--f-mono);padding:1px 6px;border-radius:3px;pointer-events:none}
+.lb .meta a{color:#e8e8e3;font:12px var(--f-mono)}
+.empty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Ken's Slides</h1>
+  <nav><a href="index.html">Map</a><a href="people.html">People</a><a href="album.html" aria-current="page">Album</a><a href="search.html">Search</a></nav>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div class="chips" id="chips" role="group" aria-label="Jump to a section"></div>
+  <p class="note" id="note"></p>
+  <div id="list"></div>
+</main>
+<div class="lb" id="lb" hidden>
+  <img id="lbimg" alt="">
+  <div class="meta" id="lbmeta"></div>
+  <div class="nav"><button id="lbprev">← Previous</button><button id="lbnext">Next →</button><a id="lbroll" class="lbbtn" href="#">Browse roll</a><button id="lbclose">Close</button></div>
+</div>
+<script src="data/photos.js"></script>
+<script src="data/album.js"></script>
+<script src="album.js"></script>
+</body>
+</html>
